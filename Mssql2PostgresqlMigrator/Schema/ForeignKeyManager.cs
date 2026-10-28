@@ -42,7 +42,7 @@ public sealed class ForeignKeyManager
             {
                 using var cmd = new NpgsqlCommand(sql, conn);
                 cmd.ExecuteNonQuery();
-                AnsiConsole.MarkupLine($"  [grey]({i}/{allFks.Count})[/] [green]✓[/] FK [cyan]{Markup.Escape(fk.Name)}[/] on {Markup.Escape(t.Name.ToLowerInvariant())}");
+                AnsiConsole.MarkupLine($"  [grey]({i}/{allFks.Count})[/] [green]✓[/] FK [cyan]{Markup.Escape(fk.Name)}[/] on {Markup.Escape(t.Name)}");
                 _log.LogInformation("Created FK {Fk} on {Table}", fk.Name, t.Name);
             }
             catch (Exception ex)

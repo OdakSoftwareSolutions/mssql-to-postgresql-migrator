@@ -28,7 +28,7 @@ public sealed class SequenceResetter
             {
                 var sql = $@"
                     SELECT setval(
-                        pg_get_serial_sequence('{t.Name.ToLowerInvariant()}', '{c.Name.ToLowerInvariant()}'),
+                        pg_get_serial_sequence('{PgIdentifier.Quote(t.Name)}', '{c.Name}'),
                         COALESCE((SELECT MAX({PgIdentifier.Quote(c.Name)}) FROM {PgIdentifier.Quote(t.Name)}), 1),
                         (SELECT MAX({PgIdentifier.Quote(c.Name)}) FROM {PgIdentifier.Quote(t.Name)}) IS NOT NULL
                     )";
@@ -36,7 +36,7 @@ public sealed class SequenceResetter
                 {
                     using var cmd = new NpgsqlCommand(sql, conn);
                     cmd.ExecuteScalar();
-                    AnsiConsole.MarkupLine($"  [green]✓[/] sequence reset for [cyan]{Markup.Escape(t.Name.ToLowerInvariant())}.{Markup.Escape(c.Name.ToLowerInvariant())}[/]");
+                    AnsiConsole.MarkupLine($"  [green]✓[/] sequence reset for [cyan]{Markup.Escape(t.Name)}.{Markup.Escape(c.Name)}[/]");
                     _log.LogInformation("Reset sequence for {Table}.{Column}", t.Name, c.Name);
                 }
                 catch (Exception ex)

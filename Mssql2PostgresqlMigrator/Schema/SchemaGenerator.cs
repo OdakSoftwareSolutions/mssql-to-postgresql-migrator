@@ -47,7 +47,7 @@ public sealed class SchemaGenerator
         {
             i++;
             var ddl = BuildCreateTable(t);
-            AnsiConsole.MarkupLine($"  [grey]({i}/{tables.Count})[/] CREATE TABLE [cyan]{Markup.Escape(t.Name.ToLowerInvariant())}[/]");
+            AnsiConsole.MarkupLine($"  [grey]({i}/{tables.Count})[/] CREATE TABLE [cyan]{Markup.Escape(t.Name)}[/]");
             _log.LogInformation("Creating table {Table}", t.QualifiedName);
             using var cmd = new NpgsqlCommand(ddl, conn);
             cmd.ExecuteNonQuery();

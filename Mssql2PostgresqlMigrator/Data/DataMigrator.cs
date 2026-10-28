@@ -37,7 +37,7 @@ public sealed class DataMigrator
         foreach (var t in tables)
         {
             i++;
-            AnsiConsole.MarkupLine($"  [grey]({i}/{tables.Count})[/] [cyan]{Markup.Escape(t.Name.ToLowerInvariant())}[/] starting...");
+            AnsiConsole.MarkupLine($"  [grey]({i}/{tables.Count})[/] [cyan]{Markup.Escape(t.Name)}[/] starting...");
             MigrateTable(t, src, dst);
         }
     }
